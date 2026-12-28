@@ -21,7 +21,7 @@ jobs:
       - name: Unpack game
         run: |
           mkdir -p site
-          cat game.z01 game.zip > combined.zip
+          zip -FF game.zip --out combined.zip
           python3 -c "import zipfile; zipfile.ZipFile('combined.zip').extractall('site')"
           ls site
       - uses: actions/configure-pages@v5
