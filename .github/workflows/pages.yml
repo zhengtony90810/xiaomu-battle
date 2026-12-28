@@ -22,7 +22,8 @@ jobs:
         run: |
           mkdir -p site
           cat game.z01 game.zip > combined.zip
-          unzip -o combined.zip -d site
+          python3 -c "import zipfile; zipfile.ZipFile('combined.zip').extractall('site')"
+          ls site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
